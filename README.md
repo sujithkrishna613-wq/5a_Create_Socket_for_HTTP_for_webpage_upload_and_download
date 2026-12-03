@@ -1,4 +1,6 @@
 # 5a_Create_Socket_for_HTTP_for_webpage_upload_and_download
+# SUJITH KRISHNA C
+# 212225240162
 ## AIM :
 To write a PYTHON program for socket for HTTP for web page upload and download
 ## Algorithm
@@ -16,6 +18,30 @@ To write a PYTHON program for socket for HTTP for web page upload and download
 6.Stop the program
 <BR>
 ## Program 
+# HTTPCLIENT
+```
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+host = "example.com"
+port = 80
+
+s.connect((host, port))
+
+request = "GET / HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n"
+
+s.send(request.encode())
+
+response = s.recv(4096).decode(errors="replace")
+
+print("HTTP Response:")
+print(response)
+
+s.close()
+```
 ## OUTPUT
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 141828" src="https://github.com/user-attachments/assets/54bf253f-d8c7-4b5d-b7aa-a872ea17b2d6" />
+
 ## Result
 Thus the socket for HTTP for web page upload and download created and Executed
